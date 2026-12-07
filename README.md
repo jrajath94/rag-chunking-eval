@@ -42,6 +42,20 @@ Prediction before the run (from docs/TRD.md): hierarchical >= semantic >
 fixed-500/100 > fixed-500/0. It held on recall. See results/RESULTS.md for
 the full read-out, including why faithfulness could not discriminate.
 
+## Paired comparison
+
+Run the following from the repository root with Python 3.10 or later:
+
+```bash
+python scripts/compare_paired.py
+```
+
+The script reads the retained records and prints a Markdown report. It uses only the Python standard library. Use `--results`, `--candidate`, and `--baseline` to compare a different file or strategy pair. Both strategies must contain exactly the same question IDs, with one record per strategy and question.
+
+With hierarchical chunks versus fixed windows without overlap, mean recall@5 rose from 0.800 to 0.917 on the same 60 questions. Hierarchical chunks covered all gold evidence for 55 questions versus 48 for fixed windows. They improved recall on seven questions, with 53 ties. The generator context exceeded its token budget more often with hierarchical chunks: 55 questions versus 41. Sixteen were truncated only under hierarchical chunking and two only under fixed chunking.
+
+Recall is measured at retrieval, before the generator context is trimmed. The higher recall and more frequent truncation describe a tradeoff on this answerable SQuAD v2 slice. They leave open how the strategies compare on answer quality or other workloads.
+
 ## Limits
 
 - The NLI judge is a proxy, not ground truth. It can be fooled by word
